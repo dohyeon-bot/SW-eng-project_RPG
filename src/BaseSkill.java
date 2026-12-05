@@ -1,3 +1,5 @@
+package swteam1;
+
 public abstract class BaseSkill implements Skill {
     private static final int MAX_MESSAGES = 10;
 
@@ -50,6 +52,10 @@ public abstract class BaseSkill implements Skill {
         apply(targetIndex);
         remainingCooldown = cooldown;
         return true;
+    }
+
+    public void resetCooldown() {
+        remainingCooldown = 0;
     }
 
     @Override
