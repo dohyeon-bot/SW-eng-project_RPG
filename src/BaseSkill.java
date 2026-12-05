@@ -1,4 +1,3 @@
-package "__";
 public abstract class BaseSkill implements Skill {
     private static final int MAX_MESSAGES = 10;
 
