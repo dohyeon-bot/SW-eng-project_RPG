@@ -1,4 +1,4 @@
-package swteam1;
+
 
 public abstract class GameCharacter {
     public static final int BASIC_ATTACK_RATE_PERCENT = 100;
