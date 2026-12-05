@@ -28,6 +28,9 @@ public interface GameService {
 	
 	// 현재 행동자의 행동 목록과 쿨타임 조회
 	String[] getActions();
+
+	// 현재 행동자의 파티 인덱스 조회, 행동자가 없으면 -1
+	int getCurrentActorIndex();
 	
 	// 현재 행동자의 행동 실행
 	boolean act(int action, int targetIndex);
