@@ -112,7 +112,11 @@ public class ConsoleUI {
         String[] messages = service.getMessages();
         if (messages.length > 0) {
             System.out.println("\n[직전 행동]");
-            printLines(messages);
+            for (String message : messages) {
+                // 추가 피해는 총 데미지에 포함하고, 괄호 안내만 화면에서 숨긴다.
+                System.out.println(message.replaceAll(
+                        "\\s*\\(추가 피해 \\d+%? 포함\\)", ""));
+            }
         }
 
         System.out.println();
