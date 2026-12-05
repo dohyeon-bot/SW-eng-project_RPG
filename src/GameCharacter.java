@@ -1,3 +1,5 @@
+package swteam1;
+
 public abstract class GameCharacter {
     public static final int BASIC_ATTACK_RATE_PERCENT = 100;
     public static final int ACTION_FAILED = -1;
@@ -192,6 +194,20 @@ public abstract class GameCharacter {
                 ((BaseSkill) skills[i]).bind(this, this.allies, this.enemies);
             }
         }
+    }
+
+    public void resetBattleState() {
+        for (int i = 0; i < skills.length; i++) {
+            if (skills[i] instanceof BaseSkill) {
+                ((BaseSkill) skills[i]).resetCooldown();
+            }
+        }
+        for (int i = 0; i < effectCount; i++) {
+            effects[i] = null;
+        }
+        effectCount = 0;
+        lastExtraDamage = 0;
+        turnEndMessages = new String[0];
     }
 
     public void connectBattle(GameCharacter[] party, Monster monster) {
